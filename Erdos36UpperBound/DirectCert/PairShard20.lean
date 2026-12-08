@@ -1,0 +1,19 @@
+import Erdos36UpperBound.DirectConv
+import Erdos36UpperBound.DirectData.A20
+import Erdos36UpperBound.DirectData.B00
+
+namespace Erdos36UpperBound.DirectCert
+open Erdos36UpperBound Erdos36UpperBound.DirectData
+set_option maxHeartbeats 0
+
+private def D_s : Nat := 1125899906842624
+
+theorem pair_140 : verifyBlockPair A_140 B_006 126 D_s 16 = some 0 := by decide +kernel
+theorem pair_141 : verifyBlockPair A_141 B_005 126 D_s 16 = some 0 := by decide +kernel
+theorem pair_142 : verifyBlockPair A_142 B_004 126 D_s 16 = some 0 := by decide +kernel
+theorem pair_143 : verifyBlockPair A_143 B_003 126 D_s 16 = some 0 := by decide +kernel
+theorem pair_144 : verifyBlockPair A_144 B_002 126 D_s 16 = some 0 := by decide +kernel
+theorem pair_145 : verifyBlockPair A_145 B_001 126 D_s 16 = some 0 := by decide +kernel
+theorem pair_146 : verifyBlockPair A_146 B_000 126 D_s 16 = some 0 := by decide +kernel
+
+end Erdos36UpperBound.DirectCert
