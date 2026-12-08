@@ -17,7 +17,7 @@ import Mathlib.Algebra.Order.Floor.Ring
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.FieldSimp
-import Challenge
+import Erdos36UpperBound.Defs
 
 namespace Erdos36UB
 

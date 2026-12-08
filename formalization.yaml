@@ -1,0 +1,102 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "A Certified Upper Bound of 0.380855628332898537 for Erdős's Minimum Overlap Problem (Erdős Problem #36)"
+  description: >-
+    A complete, self-contained proof and Lean 4.36.0 / Mathlib formalization establishing
+    the record continuous upper bound C_{1b} <= 332222601068100449392864179047485921 /
+    872305872233851041593123383308976128 < 0.380855628332898537 for Erdős's Minimum
+    Overlap Problem (Erdős Problem #36 / C_{1b}). Uses an N = 9,633,792 = 147 * 65,536
+    equal-cell rational step function on [-1, 1] with common denominator D = 2^50 and
+    exact total mass 1, proving measurability, [0, 1] bounds, unit integral, and the
+    continuous-to-discrete piecewise-affine overlap bridge (StepBridge.lean), paired
+    with Kronecker-packed binary range-check trees (21 PairShards) and carry-free
+    sharded O(R)-zip block-convolution (294 output blocks, DirectConvZip.lean) verified
+    purely inside Lean 4's kernel (decide +kernel, zero native_decide, zero sorry,
+    standard axioms [propext, Classical.choice, Quot.sound] only).
+  authors:
+    - "J. P. Samar"
+  responsible_maintainers:
+    - "J. P. Samar"
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.NT", "math.CO"]
+  msc2020: ["11B75", "11B30", "05D99", "42A05"]
+
+sources:
+  - title: "A Certified Upper Bound of 0.380855628332898537 for Erdős's Minimum Overlap Problem (Erdős Problem #36)"
+    type: "original-proof"
+    relationship: "other"
+    note: >-
+      Original witness construction (N = 9,633,792, D = 2^50) and Lean 4.36.0 / Mathlib
+      formalization first presented in this repository, establishing C_{1b} < 0.380855628332898537.
+  - title: "Some remarks on number theory (in Hebrew)"
+    authors:
+      - "Paul Erdős"
+    type: "article"
+    location: "Riveon Lematematika 9 (1955), 45-48"
+    relationship: "background"
+    note: "Original formulation of the Minimum Overlap Problem (Erdős Problem #36)."
+  - title: "Advances in the minimum overlap problem"
+    authors:
+      - "Jan Kristian Haugland"
+    type: "article"
+    location: "J. Number Theory 58 (1996), 71-78"
+    relationship: "background"
+    note: "Continuous formulation and existence of the minimum overlap constant C_{1b}."
+
+status:
+  scope: >-
+    Lean 4 mechanically verifies both headline theorems in Challenge.lean —
+    Erdos36UB.erdos_36_upper_exact and Erdos36UB.erdos_36_upper_decimal — with zero
+    sorry, zero admit, zero native_decide, and strictly the three standard Lean axioms
+    [propext, Classical.choice, Quot.sound].
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Antigravity / Gemini"]
+      framework: "AI-assisted workflow"
+      tool_setup: "Developed with AI assistance for numerical step-function optimization and Lean 4 / Mathlib formalization."
+      cost:
+        spend_usd: "not tracked"
+  spend_usd: "not tracked"
+  notes: >-
+    Completed by J. P. Samar with AI assistance. All offline optimization is completely
+    untrusted: every admissibility condition, integral bound, and cross-correlation
+    inequality is verified purely inside Lean 4's kernel via decide +kernel with zero
+    native_decide.
+
+fidelity:
+  divergences: "None known. Erdos36UB.IsValidWitness, complement, OverlapInt, ubExact, and ubDecimal match Challenge.lean identically."
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "J. P. Samar"
+  notes: >-
+    Author's self-assessment and automated Lean 4.36.0 kernel verification covering full
+    compilation, exact theorem type alignment against Challenge.lean, and #print axioms
+    audit confirming strictly [propext, Classical.choice, Quot.sound] with zero sorry
+    and zero native_decide.
+
+alignment:
+  namespace: "Erdos36UB"
+  statements:
+    - source: "Exact rational upper bound (N = 9,633,792, D = 2^50)"
+      lean: "Erdos36UB.erdos_36_upper_exact"
+      module: "Solution"
+      status: "proved"
+      note: "Proves existence of a valid witness f with OverlapInt f x <= ubExact for all x in [-2, 2]."
+    - source: "Strict 18-decimal upper bound 0.380855628332898537"
+      lean: "Erdos36UB.erdos_36_upper_decimal"
+      module: "Solution"
+      status: "proved"
+      note: "Proves existence of a valid witness f with OverlapInt f x < 0.380855628332898537 for all x in [-2, 2]."
+
+acknowledgements: "Lean 4 and Mathlib contributors."
