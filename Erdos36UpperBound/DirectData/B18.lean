@@ -1,6 +1,8 @@
 /- Auto-generated 126-bit packed B blocks (complement-reversed, M=65536, R=147). -/
 module
 
+public import Erdos36UpperBound.DirectData.B17
+
 @[expose] public section
 
 namespace Erdos36UpperBound.DirectData

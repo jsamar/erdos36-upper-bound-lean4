@@ -1,6 +1,7 @@
 module
 
 public import Erdos36UpperBound.DirectConv
+public import Erdos36UpperBound.DirectCert.PairShard15
 public import Erdos36UpperBound.DirectData.A16
 public import Erdos36UpperBound.DirectData.B04
 
