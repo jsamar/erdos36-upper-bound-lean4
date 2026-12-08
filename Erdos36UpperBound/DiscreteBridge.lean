@@ -4,9 +4,13 @@ Discrete-to-Kronecker Bridge for Erdos Problem #36 (C_{1b}) Upper Bound.
 Connects `verifyBlockPair` + `fermatMul` + `overlapAdd` + `checkAllBlocks`
 directly to `stepFun_isValid` and `stepFun_overlap_le` in `StepBridge.lean`.
 -/
-import Erdos36UpperBound.Kronecker
-import Erdos36UpperBound.FermatNTT
-import Erdos36UpperBound.StepBridge
+module
+
+public import Erdos36UpperBound.Kronecker
+public import Erdos36UpperBound.FermatNTT
+public import Erdos36UpperBound.StepBridge
+
+@[expose] public section
 
 namespace Erdos36UpperBound
 
@@ -647,3 +651,5 @@ def compRev51to126 (x D : Nat) : Nat → Nat
     compRev51to126 hi D d + (compRev51to126 lo D d <<< sOut)
 
 end Erdos36UpperBound
+
+end

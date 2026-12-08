@@ -1,25 +1,29 @@
-import Erdos36UpperBound.DirectData.All
-import Erdos36UpperBound.DirectCert.PairShard00
-import Erdos36UpperBound.DirectCert.PairShard01
-import Erdos36UpperBound.DirectCert.PairShard02
-import Erdos36UpperBound.DirectCert.PairShard03
-import Erdos36UpperBound.DirectCert.PairShard04
-import Erdos36UpperBound.DirectCert.PairShard05
-import Erdos36UpperBound.DirectCert.PairShard06
-import Erdos36UpperBound.DirectCert.PairShard07
-import Erdos36UpperBound.DirectCert.PairShard08
-import Erdos36UpperBound.DirectCert.PairShard09
-import Erdos36UpperBound.DirectCert.PairShard10
-import Erdos36UpperBound.DirectCert.PairShard11
-import Erdos36UpperBound.DirectCert.PairShard12
-import Erdos36UpperBound.DirectCert.PairShard13
-import Erdos36UpperBound.DirectCert.PairShard14
-import Erdos36UpperBound.DirectCert.PairShard15
-import Erdos36UpperBound.DirectCert.PairShard16
-import Erdos36UpperBound.DirectCert.PairShard17
-import Erdos36UpperBound.DirectCert.PairShard18
-import Erdos36UpperBound.DirectCert.PairShard19
-import Erdos36UpperBound.DirectCert.PairShard20
+module
+
+public import Erdos36UpperBound.DirectData.All
+public import Erdos36UpperBound.DirectCert.PairShard00
+public import Erdos36UpperBound.DirectCert.PairShard01
+public import Erdos36UpperBound.DirectCert.PairShard02
+public import Erdos36UpperBound.DirectCert.PairShard03
+public import Erdos36UpperBound.DirectCert.PairShard04
+public import Erdos36UpperBound.DirectCert.PairShard05
+public import Erdos36UpperBound.DirectCert.PairShard06
+public import Erdos36UpperBound.DirectCert.PairShard07
+public import Erdos36UpperBound.DirectCert.PairShard08
+public import Erdos36UpperBound.DirectCert.PairShard09
+public import Erdos36UpperBound.DirectCert.PairShard10
+public import Erdos36UpperBound.DirectCert.PairShard11
+public import Erdos36UpperBound.DirectCert.PairShard12
+public import Erdos36UpperBound.DirectCert.PairShard13
+public import Erdos36UpperBound.DirectCert.PairShard14
+public import Erdos36UpperBound.DirectCert.PairShard15
+public import Erdos36UpperBound.DirectCert.PairShard16
+public import Erdos36UpperBound.DirectCert.PairShard17
+public import Erdos36UpperBound.DirectCert.PairShard18
+public import Erdos36UpperBound.DirectCert.PairShard19
+public import Erdos36UpperBound.DirectCert.PairShard20
+
+@[expose] public section
 
 namespace Erdos36UpperBound.DirectCert
 open Erdos36UpperBound Erdos36UpperBound.Direct
@@ -186,3 +190,5 @@ theorem all_pairs_ok : ∀ (r : Nat) (hr : r < R_blocks),
   | n + 147 => intro h; exact absurd h (by unfold R_blocks; omega)
 
 end Erdos36UpperBound.DirectCert
+
+end

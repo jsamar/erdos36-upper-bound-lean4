@@ -1,46 +1,50 @@
-import Erdos36UpperBound.DirectConv
-import Erdos36UpperBound.DirectData.A00
-import Erdos36UpperBound.DirectData.B00
-import Erdos36UpperBound.DirectData.A01
-import Erdos36UpperBound.DirectData.B01
-import Erdos36UpperBound.DirectData.A02
-import Erdos36UpperBound.DirectData.B02
-import Erdos36UpperBound.DirectData.A03
-import Erdos36UpperBound.DirectData.B03
-import Erdos36UpperBound.DirectData.A04
-import Erdos36UpperBound.DirectData.B04
-import Erdos36UpperBound.DirectData.A05
-import Erdos36UpperBound.DirectData.B05
-import Erdos36UpperBound.DirectData.A06
-import Erdos36UpperBound.DirectData.B06
-import Erdos36UpperBound.DirectData.A07
-import Erdos36UpperBound.DirectData.B07
-import Erdos36UpperBound.DirectData.A08
-import Erdos36UpperBound.DirectData.B08
-import Erdos36UpperBound.DirectData.A09
-import Erdos36UpperBound.DirectData.B09
-import Erdos36UpperBound.DirectData.A10
-import Erdos36UpperBound.DirectData.B10
-import Erdos36UpperBound.DirectData.A11
-import Erdos36UpperBound.DirectData.B11
-import Erdos36UpperBound.DirectData.A12
-import Erdos36UpperBound.DirectData.B12
-import Erdos36UpperBound.DirectData.A13
-import Erdos36UpperBound.DirectData.B13
-import Erdos36UpperBound.DirectData.A14
-import Erdos36UpperBound.DirectData.B14
-import Erdos36UpperBound.DirectData.A15
-import Erdos36UpperBound.DirectData.B15
-import Erdos36UpperBound.DirectData.A16
-import Erdos36UpperBound.DirectData.B16
-import Erdos36UpperBound.DirectData.A17
-import Erdos36UpperBound.DirectData.B17
-import Erdos36UpperBound.DirectData.A18
-import Erdos36UpperBound.DirectData.B18
-import Erdos36UpperBound.DirectData.A19
-import Erdos36UpperBound.DirectData.B19
-import Erdos36UpperBound.DirectData.A20
-import Erdos36UpperBound.DirectData.B20
+module
+
+public import Erdos36UpperBound.DirectConv
+public import Erdos36UpperBound.DirectData.A00
+public import Erdos36UpperBound.DirectData.B00
+public import Erdos36UpperBound.DirectData.A01
+public import Erdos36UpperBound.DirectData.B01
+public import Erdos36UpperBound.DirectData.A02
+public import Erdos36UpperBound.DirectData.B02
+public import Erdos36UpperBound.DirectData.A03
+public import Erdos36UpperBound.DirectData.B03
+public import Erdos36UpperBound.DirectData.A04
+public import Erdos36UpperBound.DirectData.B04
+public import Erdos36UpperBound.DirectData.A05
+public import Erdos36UpperBound.DirectData.B05
+public import Erdos36UpperBound.DirectData.A06
+public import Erdos36UpperBound.DirectData.B06
+public import Erdos36UpperBound.DirectData.A07
+public import Erdos36UpperBound.DirectData.B07
+public import Erdos36UpperBound.DirectData.A08
+public import Erdos36UpperBound.DirectData.B08
+public import Erdos36UpperBound.DirectData.A09
+public import Erdos36UpperBound.DirectData.B09
+public import Erdos36UpperBound.DirectData.A10
+public import Erdos36UpperBound.DirectData.B10
+public import Erdos36UpperBound.DirectData.A11
+public import Erdos36UpperBound.DirectData.B11
+public import Erdos36UpperBound.DirectData.A12
+public import Erdos36UpperBound.DirectData.B12
+public import Erdos36UpperBound.DirectData.A13
+public import Erdos36UpperBound.DirectData.B13
+public import Erdos36UpperBound.DirectData.A14
+public import Erdos36UpperBound.DirectData.B14
+public import Erdos36UpperBound.DirectData.A15
+public import Erdos36UpperBound.DirectData.B15
+public import Erdos36UpperBound.DirectData.A16
+public import Erdos36UpperBound.DirectData.B16
+public import Erdos36UpperBound.DirectData.A17
+public import Erdos36UpperBound.DirectData.B17
+public import Erdos36UpperBound.DirectData.A18
+public import Erdos36UpperBound.DirectData.B18
+public import Erdos36UpperBound.DirectData.A19
+public import Erdos36UpperBound.DirectData.B19
+public import Erdos36UpperBound.DirectData.A20
+public import Erdos36UpperBound.DirectData.B20
+
+@[expose] public section
 
 namespace Erdos36UpperBound.Direct
 open Erdos36UpperBound.DirectData
@@ -65,3 +69,5 @@ noncomputable def Ss_list : List Nat := [
 ]
 
 end Erdos36UpperBound.Direct
+
+end

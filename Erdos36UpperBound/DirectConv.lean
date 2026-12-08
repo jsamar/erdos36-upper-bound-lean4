@@ -4,7 +4,11 @@ Zero-sorry, zero-native_decide Sharded Direct Block-Convolution Engine for Erdos
 Each output block `S_t = C_{t-1} / X + C_t % X` is verified independently in `< 2.5 GB` RAM
 and parallelizes across 21–42 cores (zero NTT memory blowup, zero carry storage).
 -/
-import Erdos36UpperBound.DiscreteBridge
+module
+
+public import Erdos36UpperBound.DiscreteBridge
+
+@[expose] public section
 
 namespace Erdos36UpperBound
 
@@ -529,3 +533,5 @@ theorem master_direct_certificate
          stepFun_overlap_le hN_pos hD q hq_le hT⟩
 
 end Erdos36UpperBound
+
+end

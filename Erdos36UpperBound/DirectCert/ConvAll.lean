@@ -1,46 +1,50 @@
-import Erdos36UpperBound.DirectData.All
-import Erdos36UpperBound.DirectCert.ConvShard00
-import Erdos36UpperBound.DirectCert.ConvShard01
-import Erdos36UpperBound.DirectCert.ConvShard02
-import Erdos36UpperBound.DirectCert.ConvShard03
-import Erdos36UpperBound.DirectCert.ConvShard04
-import Erdos36UpperBound.DirectCert.ConvShard05
-import Erdos36UpperBound.DirectCert.ConvShard06
-import Erdos36UpperBound.DirectCert.ConvShard07
-import Erdos36UpperBound.DirectCert.ConvShard08
-import Erdos36UpperBound.DirectCert.ConvShard09
-import Erdos36UpperBound.DirectCert.ConvShard10
-import Erdos36UpperBound.DirectCert.ConvShard11
-import Erdos36UpperBound.DirectCert.ConvShard12
-import Erdos36UpperBound.DirectCert.ConvShard13
-import Erdos36UpperBound.DirectCert.ConvShard14
-import Erdos36UpperBound.DirectCert.ConvShard15
-import Erdos36UpperBound.DirectCert.ConvShard16
-import Erdos36UpperBound.DirectCert.ConvShard17
-import Erdos36UpperBound.DirectCert.ConvShard18
-import Erdos36UpperBound.DirectCert.ConvShard19
-import Erdos36UpperBound.DirectCert.ConvShard20
-import Erdos36UpperBound.DirectCert.ConvShard21
-import Erdos36UpperBound.DirectCert.ConvShard22
-import Erdos36UpperBound.DirectCert.ConvShard23
-import Erdos36UpperBound.DirectCert.ConvShard24
-import Erdos36UpperBound.DirectCert.ConvShard25
-import Erdos36UpperBound.DirectCert.ConvShard26
-import Erdos36UpperBound.DirectCert.ConvShard27
-import Erdos36UpperBound.DirectCert.ConvShard28
-import Erdos36UpperBound.DirectCert.ConvShard29
-import Erdos36UpperBound.DirectCert.ConvShard30
-import Erdos36UpperBound.DirectCert.ConvShard31
-import Erdos36UpperBound.DirectCert.ConvShard32
-import Erdos36UpperBound.DirectCert.ConvShard33
-import Erdos36UpperBound.DirectCert.ConvShard34
-import Erdos36UpperBound.DirectCert.ConvShard35
-import Erdos36UpperBound.DirectCert.ConvShard36
-import Erdos36UpperBound.DirectCert.ConvShard37
-import Erdos36UpperBound.DirectCert.ConvShard38
-import Erdos36UpperBound.DirectCert.ConvShard39
-import Erdos36UpperBound.DirectCert.ConvShard40
-import Erdos36UpperBound.DirectCert.ConvShard41
+module
+
+public import Erdos36UpperBound.DirectData.All
+public import Erdos36UpperBound.DirectCert.ConvShard00
+public import Erdos36UpperBound.DirectCert.ConvShard01
+public import Erdos36UpperBound.DirectCert.ConvShard02
+public import Erdos36UpperBound.DirectCert.ConvShard03
+public import Erdos36UpperBound.DirectCert.ConvShard04
+public import Erdos36UpperBound.DirectCert.ConvShard05
+public import Erdos36UpperBound.DirectCert.ConvShard06
+public import Erdos36UpperBound.DirectCert.ConvShard07
+public import Erdos36UpperBound.DirectCert.ConvShard08
+public import Erdos36UpperBound.DirectCert.ConvShard09
+public import Erdos36UpperBound.DirectCert.ConvShard10
+public import Erdos36UpperBound.DirectCert.ConvShard11
+public import Erdos36UpperBound.DirectCert.ConvShard12
+public import Erdos36UpperBound.DirectCert.ConvShard13
+public import Erdos36UpperBound.DirectCert.ConvShard14
+public import Erdos36UpperBound.DirectCert.ConvShard15
+public import Erdos36UpperBound.DirectCert.ConvShard16
+public import Erdos36UpperBound.DirectCert.ConvShard17
+public import Erdos36UpperBound.DirectCert.ConvShard18
+public import Erdos36UpperBound.DirectCert.ConvShard19
+public import Erdos36UpperBound.DirectCert.ConvShard20
+public import Erdos36UpperBound.DirectCert.ConvShard21
+public import Erdos36UpperBound.DirectCert.ConvShard22
+public import Erdos36UpperBound.DirectCert.ConvShard23
+public import Erdos36UpperBound.DirectCert.ConvShard24
+public import Erdos36UpperBound.DirectCert.ConvShard25
+public import Erdos36UpperBound.DirectCert.ConvShard26
+public import Erdos36UpperBound.DirectCert.ConvShard27
+public import Erdos36UpperBound.DirectCert.ConvShard28
+public import Erdos36UpperBound.DirectCert.ConvShard29
+public import Erdos36UpperBound.DirectCert.ConvShard30
+public import Erdos36UpperBound.DirectCert.ConvShard31
+public import Erdos36UpperBound.DirectCert.ConvShard32
+public import Erdos36UpperBound.DirectCert.ConvShard33
+public import Erdos36UpperBound.DirectCert.ConvShard34
+public import Erdos36UpperBound.DirectCert.ConvShard35
+public import Erdos36UpperBound.DirectCert.ConvShard36
+public import Erdos36UpperBound.DirectCert.ConvShard37
+public import Erdos36UpperBound.DirectCert.ConvShard38
+public import Erdos36UpperBound.DirectCert.ConvShard39
+public import Erdos36UpperBound.DirectCert.ConvShard40
+public import Erdos36UpperBound.DirectCert.ConvShard41
+
+@[expose] public section
 
 namespace Erdos36UpperBound.DirectCert
 open Erdos36UpperBound Erdos36UpperBound.Direct
@@ -93,3 +97,5 @@ theorem all_slices_ok : ∀ t < 2 * R_blocks,
   exact conv_shard_41 t (by omega) ht'
 
 end Erdos36UpperBound.DirectCert
+
+end

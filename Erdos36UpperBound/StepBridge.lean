@@ -9,15 +9,19 @@ any discrete rational witness q : Fin N → ℕ with:
 defines a valid continuous witness f : ℝ → ℝ with IsValidWitness f and
   ∀ x ∈ [-2, 2], OverlapInt f x ≤ (2 * T_max : ℝ) / (N * D^2).
 -/
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.MeasureTheory.Integral.Bochner.Set
-import Mathlib.MeasureTheory.Integral.Bochner.L1
-import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
-import Mathlib.Algebra.Order.Floor.Ring
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.FieldSimp
-import Erdos36UpperBound.Defs
+module
+
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.MeasureTheory.Integral.Bochner.Set
+public import Mathlib.MeasureTheory.Integral.Bochner.L1
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+public import Mathlib.Algebra.Order.Floor.Ring
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.FieldSimp
+public import Erdos36UpperBound.Defs
+
+@[expose] public section
 
 namespace Erdos36UB
 
@@ -392,3 +396,5 @@ theorem stepFun_overlap_le {N D T_max : ℕ} (hN : 0 < N) (hD : 0 < D) (q : Fin 
     _ = C := by ring
 
 end Erdos36UB
+
+end

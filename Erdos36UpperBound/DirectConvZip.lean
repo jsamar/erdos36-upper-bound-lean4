@@ -1,4 +1,8 @@
-import Erdos36UpperBound.DirectConv
+module
+
+public import Erdos36UpperBound.DirectConv
+
+@[expose] public section
 
 /-!
 # O(R) Zip-Based Local Slice Checker (Eliminates O(t^2) `List.getD` Kernel Overhead)
@@ -46,18 +50,18 @@ def convCoeffZipWith (As BsRev : List Nat) (R t : Nat) : Nat :=
   else
     zipMulSum (As.drop (t + 1 - R)) BsRev
 
-private theorem getD_drop (xs : List Nat) (k i : Nat) :
+theorem getD_drop (xs : List Nat) (k i : Nat) :
     (xs.drop k).getD i 0 = xs.getD (k + i) 0 := by
   rw [List.getD_eq_getElem?_getD, List.getD_eq_getElem?_getD, List.getElem?_drop]
 
-private theorem getD_reverse (xs : List Nat) (i : Nat) (hi : i < xs.length) :
+theorem getD_reverse (xs : List Nat) (i : Nat) (hi : i < xs.length) :
     xs.reverse.getD i 0 = xs.getD (xs.length - 1 - i) 0 := by
   rw [List.getD_eq_getElem?_getD, List.getD_eq_getElem?_getD]
   rw [List.getElem?_eq_getElem (by rw [List.length_reverse]; exact hi)]
   rw [List.getElem?_eq_getElem (by omega)]
   simp [List.getElem_reverse]
 
-private theorem getD_eq_zero_of_ge (xs : List Nat) (i : Nat) (hi : xs.length ≤ i) :
+theorem getD_eq_zero_of_ge (xs : List Nat) (i : Nat) (hi : xs.length ≤ i) :
     xs.getD i 0 = 0 := by
   rw [List.getD_eq_getElem?_getD, List.getElem?_eq_none hi]; rfl
 
@@ -163,3 +167,5 @@ theorem checkSliceZip_sound (s b T_max d : Nat) (As Bs : List Nat) (t : Nat)
   exact h
 
 end Erdos36UpperBound.Direct
+
+end

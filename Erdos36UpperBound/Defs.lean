@@ -2,8 +2,12 @@
 Copyright 2026 J. P. Samar. Apache-2.0.
 Definitions for Erdős Problem #36 (C_{1b}) Upper Bound, matching Challenge.lean verbatim.
 -/
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+module
+
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+
+@[expose] public section
 
 namespace Erdos36UB
 
@@ -35,3 +39,5 @@ noncomputable def ubDecimal : ℝ :=
   (380855628332898537 : ℝ) / 1000000000000000000
 
 end Erdos36UB
+
+end

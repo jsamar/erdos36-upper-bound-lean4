@@ -5,6 +5,10 @@ Uses ONLY native GMP Nat primitives (Nat.mul, Nat.div, Nat.mod, Nat.pow, Nat.ble
 and stays strictly below default LEAN_NAT_MAX_SIZE (2^24 bits).
 -/
 
+module
+
+@[expose] public section
+
 namespace Erdos36UpperBound
 
 /-- Evaluate a list of Nat coefficients as a polynomial at `X`: `∑ i, ps[i] * X^i`. -/
@@ -238,3 +242,5 @@ theorem checkAllBlocks_sound (b cap d : Nat) :
       exact hrest k2
 
 end Erdos36UpperBound
+
+end

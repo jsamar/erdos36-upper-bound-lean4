@@ -1,4 +1,8 @@
-import Erdos36UpperBound
+module
+
+public import Erdos36UpperBound
+
+@[expose] public section
 
 namespace Erdos36UB
 
@@ -28,3 +32,5 @@ theorem erdos_36_upper_decimal :
   norm_num
 
 end Erdos36UB
+
+end

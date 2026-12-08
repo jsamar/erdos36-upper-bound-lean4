@@ -1,4 +1,8 @@
-import Erdos36UpperBound.DirectConv
+module
+
+public import Erdos36UpperBound.DirectConv
+
+@[expose] public section
 
 /-!
 # Fast Shift-Based Local Slice Checker (Zero `2 ^ 8257536` Allocation)
@@ -44,3 +48,5 @@ theorem checkSliceFast_sound (s b T_max d : Nat) (As Bs : List Nat) (t : Nat)
   exact h
 
 end Erdos36UpperBound.Direct
+
+end

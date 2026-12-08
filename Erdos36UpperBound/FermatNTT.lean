@@ -4,7 +4,11 @@ Zero-sorry, zero-native_decide Fermat-Ring Schönhage-Strassen NTT for Lean 4.36
 Computes exact polynomial convolution of `List Nat` over `Z / (2^K + 1) Z` using ONLY
 native GMP `Nat` primitives (`<<<`, `>>>`, `*`, `%`, `+`, `-`).
 -/
-import Erdos36UpperBound.Kronecker
+module
+
+public import Erdos36UpperBound.Kronecker
+
+@[expose] public section
 
 namespace Erdos36UpperBound
 
@@ -691,7 +695,7 @@ theorem ntt_spec (K : Nat) (hK : 0 < K) :
         rw [← Nat.add_mod (2 ^ K * polyEval X hi), hfac, Nat.mul_mod_right, Nat.add_zero, Nat.mod_mod]
       rw [hrhs_add]
 
-private theorem intt_step_lo {P u tw a b c : Nat} (hP : 0 < P) (hu : u < P) (htw : tw < P)
+theorem intt_step_lo {P u tw a b c : Nat} (hP : 0 < P) (hu : u < P) (htw : tw < P)
     (heq : u % P = (c * a + c * b) % P) (ht : (tw + c * b) % P = (c * a) % P) :
     addMod P u tw % P = (c * 2 * a) % P := by
   rw [addMod_mod hu htw]
@@ -701,7 +705,7 @@ private theorem intt_step_lo {P u tw a b c : Nat} (hP : 0 < P) (hu : u < P) (htw
   have h1 : c * 2 * a = c * a + c * a := by rw [Nat.mul_two, Nat.add_mul]
   omega
 
-private theorem intt_step_hi {P u tw a b c : Nat} (hP : 0 < P) (hu : u < P) (htw : tw < P)
+theorem intt_step_hi {P u tw a b c : Nat} (hP : 0 < P) (hu : u < P) (htw : tw < P)
     (heq : u % P = (c * a + c * b) % P) (ht : (tw + c * b) % P = (c * a) % P) :
     subMod P u tw % P = (c * 2 * b) % P := by
   apply mod_eq_of_add_mod_eq hP (z := tw + c * b)
@@ -968,3 +972,5 @@ theorem polyEval_fermatMul (K L step X : Nat) (hK : 0 < K) (hL : 1 ≤ L)
   simp only [cp, cs, polyEval_padZeros, polyEval_schoolMul]
 
 end Erdos36UpperBound
+
+end

@@ -1,17 +1,21 @@
-import Erdos36UpperBound.DirectConvZip
-import Erdos36UpperBound.DirectData.All
+module
+
+public import Erdos36UpperBound.DirectConvZip
+public import Erdos36UpperBound.DirectData.All
+
+@[expose] public section
 
 namespace Erdos36UpperBound.DirectCert
 open Erdos36UpperBound Erdos36UpperBound.Direct
 set_option maxHeartbeats 0
 
-private theorem slice_126 : checkTree (sliceBlockZip 8257536 As_list Bs_list 126) b_bits T_max_val d_depth = true := by decide +kernel
-private theorem slice_127 : checkTree (sliceBlockZip 8257536 As_list Bs_list 127) b_bits T_max_val d_depth = true := by decide +kernel
-private theorem slice_128 : checkTree (sliceBlockZip 8257536 As_list Bs_list 128) b_bits T_max_val d_depth = true := by decide +kernel
-private theorem slice_129 : checkTree (sliceBlockZip 8257536 As_list Bs_list 129) b_bits T_max_val d_depth = true := by decide +kernel
-private theorem slice_130 : checkTree (sliceBlockZip 8257536 As_list Bs_list 130) b_bits T_max_val d_depth = true := by decide +kernel
-private theorem slice_131 : checkTree (sliceBlockZip 8257536 As_list Bs_list 131) b_bits T_max_val d_depth = true := by decide +kernel
-private theorem slice_132 : checkTree (sliceBlockZip 8257536 As_list Bs_list 132) b_bits T_max_val d_depth = true := by decide +kernel
+theorem slice_126 : checkTree (sliceBlockZip 8257536 As_list Bs_list 126) b_bits T_max_val d_depth = true := by decide +kernel
+theorem slice_127 : checkTree (sliceBlockZip 8257536 As_list Bs_list 127) b_bits T_max_val d_depth = true := by decide +kernel
+theorem slice_128 : checkTree (sliceBlockZip 8257536 As_list Bs_list 128) b_bits T_max_val d_depth = true := by decide +kernel
+theorem slice_129 : checkTree (sliceBlockZip 8257536 As_list Bs_list 129) b_bits T_max_val d_depth = true := by decide +kernel
+theorem slice_130 : checkTree (sliceBlockZip 8257536 As_list Bs_list 130) b_bits T_max_val d_depth = true := by decide +kernel
+theorem slice_131 : checkTree (sliceBlockZip 8257536 As_list Bs_list 131) b_bits T_max_val d_depth = true := by decide +kernel
+theorem slice_132 : checkTree (sliceBlockZip 8257536 As_list Bs_list 132) b_bits T_max_val d_depth = true := by decide +kernel
 
 theorem conv_shard_18 : ∀ t, 126 ≤ t → t < 133 →
     checkTree (sliceBlock (2 ^ (b_bits * 2 ^ d_depth)) As_list Bs_list t) b_bits T_max_val d_depth = true := by
@@ -27,3 +31,5 @@ theorem conv_shard_18 : ∀ t, 126 ≤ t → t < 133 →
   · exact checkSliceZip_sound 8257536 b_bits T_max_val d_depth As_list Bs_list 132 rfl slice_132
 
 end Erdos36UpperBound.DirectCert
+
+end

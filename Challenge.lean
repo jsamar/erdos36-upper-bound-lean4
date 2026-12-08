@@ -3,8 +3,12 @@ Copyright 2026 J. P. Samar. Apache-2.0.
 Palomar Challenge: Upper Bound of 0.380855628332898537 (N = 9,633,792, D = 2^50)
 for Erdős's Minimum Overlap Problem (Erdős Problem #36 / C_{1b}).
 -/
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+module
+
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+
+@[expose] public section
 
 namespace Erdos36UB
 
@@ -44,3 +48,5 @@ theorem erdos_36_upper_decimal :
   sorry
 
 end Erdos36UB
+
+end

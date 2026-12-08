@@ -1,5 +1,9 @@
-import Erdos36UpperBound.DirectCert.PairAll
-import Erdos36UpperBound.DirectCert.ConvAll
+module
+
+public import Erdos36UpperBound.DirectCert.PairAll
+public import Erdos36UpperBound.DirectCert.ConvAll
+
+@[expose] public section
 
 namespace Erdos36UpperBound
 open Erdos36UB Erdos36UpperBound.Direct Erdos36UpperBound.DirectCert
@@ -18,3 +22,5 @@ theorem master_9p6m :
     all_pairs_ok hsum_eq all_slices_ok
 
 end Erdos36UpperBound
+
+end

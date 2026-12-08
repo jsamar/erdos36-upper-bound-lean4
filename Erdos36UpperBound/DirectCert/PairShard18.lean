@@ -1,6 +1,10 @@
-import Erdos36UpperBound.DirectConv
-import Erdos36UpperBound.DirectData.A18
-import Erdos36UpperBound.DirectData.B02
+module
+
+public import Erdos36UpperBound.DirectConv
+public import Erdos36UpperBound.DirectData.A18
+public import Erdos36UpperBound.DirectData.B02
+
+@[expose] public section
 
 namespace Erdos36UpperBound.DirectCert
 open Erdos36UpperBound Erdos36UpperBound.DirectData
@@ -17,3 +21,5 @@ theorem pair_131 : verifyBlockPair A_131 B_015 126 D_s 16 = some 845842988426006
 theorem pair_132 : verifyBlockPair A_132 B_014 126 D_s 16 = some 0 := by decide +kernel
 
 end Erdos36UpperBound.DirectCert
+
+end
