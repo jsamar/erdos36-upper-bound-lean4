@@ -5,16 +5,19 @@ project:
   name: "A Certified Upper Bound of 0.380855628332898537 for Erdős's Minimum Overlap Problem (Erdős Problem #36)"
   description: >-
     A complete, self-contained proof and Lean 4.36.0 / Mathlib formalization establishing
-    the record continuous upper bound C_{1b} <= 332222601068100449392864179047485921 /
+    the continuous upper bound C_{1b} <= 332222601068100449392864179047485921 /
     872305872233851041593123383308976128 < 0.380855628332898537 for Erdős's Minimum
-    Overlap Problem (Erdős Problem #36 / C_{1b}). Uses an N = 9,633,792 = 147 * 65,536
-    equal-cell rational step function on [-1, 1] with common denominator D = 2^50 and
-    exact total mass 1, proving measurability, [0, 1] bounds, unit integral, and the
-    continuous-to-discrete piecewise-affine overlap bridge (StepBridge.lean), paired
-    with Kronecker-packed binary range-check trees (21 PairShards) and carry-free
-    sharded O(R)-zip block-convolution (294 output blocks, DirectConvZip.lean) verified
-    purely inside Lean 4's kernel (decide +kernel, zero native_decide, zero sorry,
-    standard axioms [propext, Classical.choice, Quot.sound] only).
+    Overlap Problem (Erdős Problem #36 / C_{1b}) over shifts x in [-2, 2]. This improves
+    on prior published continuous upper bounds including Haugland (2016, 0.380927),
+    AlphaEvolve (2025, 0.380924), TTT-Discover (2026, 0.380876), Julner (2026,
+    0.3808564712), and Feng (2026, 0.380855629031502489 on teorth/optimizationproblems).
+    The proof uses an N = 9,633,792 = 147 * 65,536 equal-cell rational step function on
+    [-1, 1] with common denominator D = 2^50 and exact total mass 1, proving measurability,
+    [0, 1] bounds, unit integral, and the continuous-to-discrete piecewise-affine overlap
+    bridge (StepBridge.lean), paired with Kronecker-packed binary range-check trees
+    (21 PairShards) and carry-free sharded O(R)-zip block-convolution (294 output blocks,
+    DirectConvZip.lean) verified purely inside Lean 4's kernel (decide +kernel, zero
+    native_decide, zero sorry, standard axioms [propext, Classical.choice, Quot.sound] only).
   authors:
     - "J. P. Samar"
   responsible_maintainers:
@@ -31,7 +34,8 @@ sources:
     relationship: "other"
     note: >-
       Original witness construction (N = 9,633,792, D = 2^50) and Lean 4.36.0 / Mathlib
-      formalization first presented in this repository, establishing C_{1b} < 0.380855628332898537.
+      formalization first presented in this repository, establishing C_{1b} < 0.380855628332898537
+      for all shifts x in [-2, 2].
   - title: "Some remarks on number theory (in Hebrew)"
     authors:
       - "Paul Erdős"
@@ -45,14 +49,42 @@ sources:
     type: "article"
     location: "J. Number Theory 58 (1996), 71-78"
     relationship: "background"
-    note: "Continuous formulation and existence of the minimum overlap constant C_{1b}."
+    note: "Continuous formulation, existence of C_{1b}, and upper bound 0.382002."
+  - title: "The minimum overlap problem revisited"
+    authors:
+      - "Jan Kristian Haugland"
+    type: "preprint"
+    location: "arXiv:1609.08000 (2016)"
+    relationship: "background"
+    note: "51-step continuous upper bound C_{1b} <= 0.380927."
+  - title: "Mathematical exploration and discovery at scale"
+    authors:
+      - "Bogdan Georgiev"
+      - "Javier Gómez-Serrano"
+      - "Terence Tao"
+      - "Adam Zsolt Wagner"
+    type: "preprint"
+    location: "arXiv:2511.02864 (2025)"
+    relationship: "background"
+    note: "AlphaEvolve continuous upper bound C_{1b} <= 0.380924."
+  - title: "Erdős minimum overlap constant (1b) benchmark table"
+    authors:
+      - "Terence Tao"
+      - "optimizationproblems contributors"
+    type: "website"
+    location: "https://teorth.github.io/optimizationproblems/constants/1b.html"
+    relationship: "background"
+    note: >-
+      Tracks subsequent step-function upper bounds for C_{1b}, including Julner [Grad2026]
+      (0.3808564712, independently replayed) and Feng [Feng2026b] (0.380855629031502489,
+      N = 2,408,448) immediately preceding this work.
 
 status:
   scope: >-
     Lean 4 mechanically verifies both headline theorems in Challenge.lean —
-    Erdos36UB.erdos_36_upper_exact and Erdos36UB.erdos_36_upper_decimal — with zero
-    sorry, zero admit, zero native_decide, and strictly the three standard Lean axioms
-    [propext, Classical.choice, Quot.sound].
+    Erdos36UB.erdos_36_upper_exact and Erdos36UB.erdos_36_upper_decimal (both over
+    shifts x in [-2, 2]) — with zero sorry, zero admit, zero native_decide, and strictly
+    the three standard Lean axioms [propext, Classical.choice, Quot.sound].
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
